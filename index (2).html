@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vagas Univest – Inscrição</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direto e acolhedor, como a ficha de uma confecção de cidade pequena
+   IDEA: a ficha de inscrição na portaria da fábrica, com o cartaz da vaga em cima
+   PICTURE: o próprio formulário, numa coluna calma, sob uma faixa escura com a logo
+   COLOUR and TYPE: preto Univest, amarelo #F6B800 só nos destaques; Plus Jakarta Sans
+   LAYOUT: faixa da vaga, coluna do formulário, envio com resumo e botão do WhatsApp */
+:root{color-scheme:light dark;--bg:light-dark(#FAFAF7,#0F0F0F);--card:light-dark(#FFFFFF,#1B1B1A);--ink:light-dark(#141414,#F2F2EE);--muted:light-dark(#5A5A57,#A9A9A4);--line:light-dark(#E2E0D8,#33332F);--y:#F6B800;--dark:#141414;--err:light-dark(#B3261E,#FF8A80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip}
+.top{background:var(--dark);color:#F5F5F0;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(32px,5vw,56px)}
+.wrap{max-width:720px;margin:0 auto}
+.logo{height:56px;width:auto;display:block}
+.top h1{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:28px 0 10px;letter-spacing:-1px;text-wrap:balance}
+.top h1 span{color:var(--y)}
+.top p{margin:0;color:#CFCFCA;max-width:60ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0;padding:0;list-style:none}
+.chips li{background:var(--y);color:#141414;font-weight:700;padding:8px 16px;border-radius:999px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px 24px;margin-top:28px;padding-top:22px;border-top:1px solid #3A3A38}
+.facts b{display:block;font-size:13px;color:#A9A9A4;font-weight:600}
+.facts span{font-weight:700}
+main{padding:clamp(24px,4vw,48px) max(5vw,16px) 64px}
+form{display:flex;flex-direction:column;gap:22px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.q>label,.q legend{display:block;font-weight:700;font-size:17px;margin-bottom:10px;padding:0}
+.q fieldset{border:0;margin:0;padding:0}
+.req{color:var(--err)}
+.hint{font-size:14px;color:var(--muted);margin:-6px 0 10px}
+input[type=text],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;min-height:48px}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,.opt input:focus-visible+span{outline:3px solid var(--y);outline-offset:2px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.opt input{width:22px;height:22px;accent-color:#141414;flex:none;margin:0}
+:root[data-theme=dark] .opt input{accent-color:var(--y)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .opt input{accent-color:var(--y)}}
+.opt:has(input:checked){border-color:var(--ink);font-weight:700}
+.err{color:var(--err);font-size:14px;font-weight:600;margin:8px 0 0;display:none}
+.q[hidden],.aviso[hidden]{display:none}.aviso{margin:14px 0 0;padding:14px 16px;border-radius:12px;background:light-dark(#FFF4CC,#3A3110);color:var(--ink);font-size:15px}.q.bad{border-color:var(--err)}.q.bad .err{display:block}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--muted)}
+.consent input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:#141414}
+.btn{font:inherit;font-size:18px;font-weight:800;border:0;border-radius:999px;padding:16px 28px;min-height:56px;cursor:pointer;background:var(--dark);color:#fff;width:100%}
+:root[data-theme=dark] .btn{background:var(--y);color:#141414}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--y);color:#141414}}
+.btn:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+#done{display:none}
+#done.on{display:block}
+.done-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.done-card h2{font-size:28px;line-height:1.1;margin:0 0 8px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:#1F8F4E;color:#fff;font-weight:800;font-size:18px;border-radius:999px;min-height:56px;padding:14px 24px;margin:20px 0 12px}
+.wa:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+.sec{display:flex;gap:10px;flex-wrap:wrap}
+.ghost{font:inherit;font-weight:700;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;min-height:48px;padding:10px 20px;cursor:pointer}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 'Plus Jakarta Sans',sans-serif;margin:16px 0 0}
+.note{font-size:14px;color:var(--muted);margin-top:12px}
+footer{text-align:center;font-size:14px;color:var(--muted);padding:0 16px 40px}
+@media(prefers-reduced-motion:no-preference){#done.on{animation:up .35s ease-out}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="Univest Confecções">
+    <h1>Ficha de inscrição<span>.</span></h1>
+    <p>Vagas para mulheres e homens, com início em janeiro de 2027. É necessário ter experiência na função. Inscrições até 30/12.</p>
+    <p style="margin-top:12px;color:#F5F5F0;font-weight:600">Após a inscrição, entraremos em contato pelo WhatsApp.</p>
+    <ul class="chips"><li>Estoquista</li><li>Costura</li><li>Revisão de peças</li></ul>
+    <div class="facts">
+      <div><b>Local</b><span>R. Brunislau Blonkoski, 620 – Centro, Santa Terezinha</span></div>
+      <div><b>Horário</b><span>Seg a sex · 7h30–17h30</span></div>
+      <div><b>Transporte</b><span>Rio do Campo, Rio da Prata, Rio da Anta, Taiozinho e Santa Maria</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <form id="f" novalidate>
+      <div class="q" data-k="nome">
+        <label for="nome">Nome completo <span class="req">*</span></label>
+        <input type="text" id="nome" autocomplete="name" maxlength="80">
+        <p class="err">Escreva seu nome completo.</p>
+      </div>
+
+      <div class="q" data-k="fone">
+        <label for="fone">WhatsApp para contato <span class="req">*</span></label>
+        <p class="hint">Com DDD. Ex.: (47) 99999-9999. É por este número que vamos falar com você.</p>
+        <input type="tel" id="fone" autocomplete="tel" inputmode="tel" maxlength="20">
+        <p class="err">Informe um número com DDD.</p>
+      </div>
+
+      <div class="q" data-k="cidade">
+        <label for="cidade">Cidade e bairro onde mora <span class="req">*</span></label>
+        <input type="text" id="cidade" maxlength="80">
+        <p class="err">Informe sua cidade e bairro.</p>
+      </div>
+
+      <div class="q" data-k="setor">
+        <fieldset>
+          <legend>Para qual setor você quer se candidatar? <span class="req">*</span></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="setor" value="Estoquista"><span>Estoquista</span></label>
+            <label class="opt"><input type="radio" name="setor" value="Costura"><span>Costura</span></label>
+            <label class="opt"><input type="radio" name="setor" value="Revisão de peças"><span>Revisão de peças</span></label>
+          </div>
+        </fieldset>
+        <p class="err">Escolha um setor.</p>
+        <p id="aviso-est" class="aviso" hidden><b>Sobre a função de estoquista:</b> o trabalho envolve erguer e movimentar caixas constantemente para abastecer as células de produção, com uso de paleteira manual, e ficar em pé boa parte do dia.</p>
+      </div>
+
+      <div class="q" data-k="tempo">
+        <label for="tempo">Quanto tempo de experiência você tem nessa função? <span class="req">*</span></label>
+        <select id="tempo">
+          <option value="">Selecione</option>
+          <option>Não tenho experiência</option>
+          <option>Menos de 6 meses</option>
+          <option>De 6 meses a 1 ano</option>
+          <option>De 1 a 3 anos</option>
+          <option>Mais de 3 anos</option>
+        </select>
+        <p class="err">Selecione o tempo de experiência.</p>
+      </div>
+
+      <div class="q" data-k="maq" id="q-maq" hidden>
+        <fieldset>
+          <legend>Em quais máquinas você já trabalhou? <span class="req">*</span></legend>
+          <p class="hint">Marque todas que você sabe operar.</p>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="maq" value="Reta"><span>Reta</span></label>
+            <label class="opt"><input type="checkbox" name="maq" value="Overloque"><span>Overloque</span></label>
+            <label class="opt"><input type="checkbox" name="maq" value="Cobertura (galoneira)"><span>Cobertura (galoneira)</span></label>
+            <label class="opt"><input type="checkbox" name="maq" value="Interlock"><span>Interlock</span></label>
+            <label class="opt"><input type="checkbox" name="maq" value="Elastiqueira"><span>Elastiqueira</span></label>
+            <label class="opt"><input type="checkbox" name="maq" value="Travete"><span>Travete</span></label>
+            <label class="opt"><input type="checkbox" name="maq" value="Caseadeira / botoneira"><span>Caseadeira / botoneira</span></label>
+          </div>
+          <label for="maqoutra" style="display:block;font-weight:600;margin:14px 0 8px">Outra máquina? <span style="font-weight:500;color:var(--muted)">(opcional)</span></label>
+          <input type="text" id="maqoutra" maxlength="80">
+        </fieldset>
+        <p class="err">Marque pelo menos uma máquina.</p>
+      </div>
+
+      <div class="q" data-k="prod" id="q-prod" hidden>
+        <fieldset>
+          <legend>Com quais tipos de peça você já trabalhou revisando? <span class="req">*</span></legend>
+          <p class="hint">Marque todas que você já revisou.</p>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="prod" value="Camiseta"><span>Camiseta</span></label>
+            <label class="opt"><input type="checkbox" name="prod" value="Calça"><span>Calça</span></label>
+            <label class="opt"><input type="checkbox" name="prod" value="Legging / moda fitness"><span>Legging / moda fitness</span></label>
+            <label class="opt"><input type="checkbox" name="prod" value="Moletom"><span>Moletom</span></label>
+            <label class="opt"><input type="checkbox" name="prod" value="Jaqueta"><span>Jaqueta</span></label>
+            <label class="opt"><input type="checkbox" name="prod" value="Bermuda / short"><span>Bermuda / short</span></label>
+            <label class="opt"><input type="checkbox" name="prod" value="Vestido / saia"><span>Vestido / saia</span></label>
+            <label class="opt"><input type="checkbox" name="prod" value="Jeans"><span>Jeans</span></label>
+            <label class="opt"><input type="checkbox" name="prod" value="Moda íntima"><span>Moda íntima</span></label>
+          </div>
+          <label for="prodoutro" style="display:block;font-weight:600;margin:14px 0 8px">Outro tipo de peça? <span style="font-weight:500;color:var(--muted)">(opcional)</span></label>
+          <input type="text" id="prodoutro" maxlength="80">
+        </fieldset>
+        <p class="err">Marque pelo menos um tipo de peça.</p>
+      </div>
+
+      <div class="q" data-k="tar" id="q-tar" hidden>
+        <fieldset>
+          <legend>Quais dessas tarefas você já fez? <span class="req">*</span></legend>
+          <p class="hint">Marque todas que fizeram parte do seu trabalho.</p>
+          <div class="opts">
+            <label class="opt"><input type="checkbox" name="tar" value="Abastecimento das células / linha de produção"><span>Abastecimento das células / linha de produção</span></label>
+            <label class="opt"><input type="checkbox" name="tar" value="Recebimento e conferência de mercadoria (tecidos, aviamentos)"><span>Recebimento e conferência de mercadoria (tecidos, aviamentos)</span></label>
+            <label class="opt"><input type="checkbox" name="tar" value="Separação de pedidos"><span>Separação de pedidos</span></label>
+            <label class="opt"><input type="checkbox" name="tar" value="Embalagem e expedição"><span>Embalagem e expedição</span></label>
+            <label class="opt"><input type="checkbox" name="tar" value="Contagem de estoque / inventário"><span>Contagem de estoque / inventário</span></label>
+            <label class="opt"><input type="checkbox" name="tar" value="Etiquetagem e organização de prateleiras"><span>Etiquetagem e organização de prateleiras</span></label>
+            <label class="opt"><input type="checkbox" name="tar" value="Uso de paleteira manual"><span>Uso de paleteira manual</span></label>
+            <label class="opt"><input type="checkbox" name="tar" value="Lançamento de entradas e saídas em sistema"><span>Lançamento de entradas e saídas em sistema</span></label>
+          </div>
+        </fieldset>
+        <p class="err">Marque pelo menos uma tarefa.</p>
+      </div>
+
+      <div class="q" data-k="sis" id="q-sis" hidden>
+        <fieldset>
+          <legend>Já usou algum sistema ou planilha para controlar estoque? <span class="req">*</span></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="sis" value="Sistema da empresa"><span>Sim, sistema da empresa</span></label>
+            <label class="opt"><input type="radio" name="sis" value="Planilha (Excel / Google Planilhas)"><span>Sim, planilha (Excel / Google Planilhas)</span></label>
+            <label class="opt"><input type="radio" name="sis" value="Não, só controle no papel"><span>Não, só controle no papel</span></label>
+          </div>
+          <label for="sisqual" style="display:block;font-weight:600;margin:14px 0 8px">Qual sistema? <span style="font-weight:500;color:var(--muted)">(opcional)</span></label>
+          <input type="text" id="sisqual" maxlength="80">
+        </fieldset>
+        <p class="err">Escolha uma opção.</p>
+      </div>
+
+      <div class="q" data-k="onde" id="q-onde">
+        <label for="onde">Onde você trabalhou nessa função? <span class="req">*</span></label>
+        <p class="hint">Nome das empresas e, se lembrar, por quanto tempo em cada uma.</p>
+        <textarea id="onde" maxlength="400"></textarea>
+        <p class="err">Conte onde você trabalhou.</p>
+      </div>
+
+      <div class="q" data-k="transp">
+        <fieldset>
+          <legend>Vai precisar do transporte da empresa? <span class="req">*</span></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="transp" value="Rio do Campo"><span>Sim, saindo de Rio do Campo</span></label>
+            <label class="opt"><input type="radio" name="transp" value="Rio da Prata"><span>Sim, saindo de Rio da Prata</span></label>
+            <label class="opt"><input type="radio" name="transp" value="Rio da Anta"><span>Sim, saindo de Rio da Anta</span></label>
+            <label class="opt"><input type="radio" name="transp" value="Taiozinho"><span>Sim, saindo de Taiozinho</span></label>
+            <label class="opt"><input type="radio" name="transp" value="Santa Maria"><span>Sim, saindo de Santa Maria</span></label>
+            <label class="opt"><input type="radio" name="transp" value="Não preciso"><span>Não, vou por conta própria</span></label>
+          </div>
+        </fieldset>
+        <p class="err">Escolha uma opção.</p>
+      </div>
+
+      <div class="q" data-k="inicio">
+        <fieldset>
+          <legend>Pode começar em janeiro de 2027, de segunda a sexta, das 7h30 às 17h30? <span class="req">*</span></legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="inicio" value="Sim"><span>Sim</span></label>
+            <label class="opt"><input type="radio" name="inicio" value="Não"><span>Não</span></label>
+          </div>
+        </fieldset>
+        <p class="err">Escolha uma opção.</p>
+      </div>
+
+      <div class="q">
+        <label for="obs">Quer contar mais alguma coisa? <span style="font-weight:500;color:var(--muted)">(opcional)</span></label>
+        <textarea id="obs" maxlength="400"></textarea>
+      </div>
+
+      <div class="q" data-k="ok">
+        <label class="consent"><input type="checkbox" id="ok"><span>Autorizo a Univest Confecções a usar meus dados apenas para este processo seletivo e a entrar em contato comigo.</span></label>
+        <p class="err">É preciso autorizar para continuar.</p>
+      </div>
+
+      <button class="btn" type="submit">Revisar e enviar</button>
+    </form>
+
+    <section id="done" aria-live="polite">
+      <div class="done-card">
+        <h2>Falta só um passo</h2>
+        <p style="margin:0;color:var(--muted)">Toque no botão abaixo. O WhatsApp vai abrir com sua ficha pronta: é só apertar <b>enviar</b> lá.</p>
+        <a class="wa" id="wa" href="#" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          Enviar pelo WhatsApp
+        </a>
+        <div class="sec">
+          <button class="ghost" type="button" id="copy">Copiar ficha</button>
+          <button class="ghost" type="button" id="back">Corrigir respostas</button>
+        </div>
+        <pre id="resumo"></pre>
+        <p class="note">Depois de enviar, aguarde: nossa equipe vai entrar em contato pelo WhatsApp que você informou.</p>
+        <p class="note">Se o WhatsApp não abrir, copie a ficha e mande para <b>(47) 98445-3126</b>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>Univest Confecções · Tradição, respeito e compromisso</footer>
+
+<script>
+{
+  const NUM = '5547984453126';
+  const f = document.getElementById('f');
+  const done = document.getElementById('done');
+  const $ = id => document.getElementById(id);
+  const radio = n => (f.querySelector('input[name="' + n + '"]:checked') || {}).value || '';
+  const val = id => $(id).value.trim();
+
+  const checks = {
+    nome: () => val('nome').split(/\s+/).length >= 2,
+    fone: () => val('fone').replace(/\D/g, '').length >= 10,
+    cidade: () => val('cidade').length >= 3,
+    setor: () => !!radio('setor'),
+    tempo: () => !!val('tempo'),
+    maq: () => !showMaq() || maqs().length > 0,
+    prod: () => !showProd() || prods().length > 0,
+    tar: () => !showEst() || checked('tar').length > 0,
+    sis: () => !showEst() || !!radio('sis'),
+    onde: () => noExp() || val('onde').length >= 3,
+    transp: () => !!radio('transp'),
+    inicio: () => !!radio('inicio'),
+    ok: () => $('ok').checked
+  };
+
+  const noExp = () => val('tempo') === 'Não tenho experiência';
+  const showMaq = () => radio('setor') === 'Costura' && !!val('tempo') && !noExp();
+  const maqs = () => {
+    const l = [...f.querySelectorAll('input[name="maq"]:checked')].map(i => i.value);
+    if (val('maqoutra')) l.push(val('maqoutra'));
+    return l;
+  };
+  const showProd = () => radio('setor') === 'Revisão de peças' && !!val('tempo') && !noExp();
+  const prods = () => {
+    const l = [...f.querySelectorAll('input[name="prod"]:checked')].map(i => i.value);
+    if (val('prodoutro')) l.push(val('prodoutro'));
+    return l;
+  };
+  const checked = n => [...f.querySelectorAll('input[name="' + n + '"]:checked')].map(i => i.value);
+  const isEst = () => radio('setor') === 'Estoquista';
+  const showEst = () => isEst() && !!val('tempo') && !noExp();
+  function sync() {
+    $('aviso-est').hidden = !isEst();
+    for (const id of ['q-tar', 'q-sis']) { $(id).hidden = !showEst(); if ($(id).hidden) $(id).classList.remove('bad'); }
+    $('q-prod').hidden = !showProd();
+    if ($('q-prod').hidden) $('q-prod').classList.remove('bad');
+    $('q-maq').hidden = !showMaq();
+    $('q-onde').hidden = noExp();
+    if ($('q-maq').hidden) $('q-maq').classList.remove('bad');
+    if ($('q-onde').hidden) $('q-onde').classList.remove('bad');
+  }
+  f.addEventListener('change', sync);
+
+  function validate() {
+    let first = null;
+    for (const [k, fn] of Object.entries(checks)) {
+      const box = f.querySelector('[data-k="' + k + '"]');
+      const good = fn();
+      box.classList.toggle('bad', !good);
+      if (!good && !first) first = box;
+    }
+    return first;
+  }
+
+  f.addEventListener('input', e => {
+    const box = e.target.closest('.q.bad');
+    if (box && checks[box.dataset.k] && checks[box.dataset.k]()) box.classList.remove('bad');
+  });
+
+  let texto = '';
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = validate();
+    if (bad) { bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); const i = bad.querySelector('input,select,textarea'); if (i) i.focus({ preventScroll: true }); return; }
+    const t = radio('transp');
+    const linhas = [
+      '*Inscrição – Vagas Univest 2027*',
+      '',
+      '*Setor:* ' + radio('setor'),
+      '*Nome:* ' + val('nome'),
+      '*WhatsApp:* ' + val('fone'),
+      '*Mora em:* ' + val('cidade'),
+      '*Experiência na função:* ' + val('tempo'),
+      ...(showMaq() ? ['*Máquinas:* ' + maqs().join(', ')] : []),
+      ...(showProd() ? ['*Peças que já revisou:* ' + prods().join(', ')] : []),
+      ...(showEst() ? ['*Tarefas que já fez:* ' + checked('tar').join(', '), '*Sistema de estoque:* ' + radio('sis') + (val('sisqual') ? ' (' + val('sisqual') + ')' : '')] : []),
+      ...(noExp() ? [] : ['*Onde trabalhou:* ' + val('onde')]),
+      '*Transporte:* ' + (t === 'Não preciso' ? 'Não precisa' : 'Sim, de ' + t),
+      '*Pode começar em jan/2027:* ' + radio('inicio')
+    ];
+    if (val('obs')) linhas.push('*Observações:* ' + val('obs'));
+    texto = linhas.join('\n');
+    $('resumo').textContent = texto.replace(/\*/g, '');
+    $('wa').href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(texto);
+    f.style.display = 'none';
+    done.classList.add('on');
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('back').addEventListener('click', () => {
+    done.classList.remove('on');
+    f.style.display = '';
+    f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('copy').addEventListener('click', async () => {
+    const b = $('copy');
+    try { await navigator.clipboard.writeText(texto.replace(/\*/g, '')); b.textContent = 'Copiado!'; }
+    catch (err) { b.textContent = 'Não deu para copiar, selecione o texto abaixo'; }
+    setTimeout(() => { b.textContent = 'Copiar ficha'; }, 2500);
+  });
+}
+</script>
+</body>
+</html>
