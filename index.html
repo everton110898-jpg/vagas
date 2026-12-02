@@ -101,27 +101,7 @@ body.sent main{padding-bottom:32px}
   <div class="wrap">
     <form id="f" novalidate>
       <section class="step">
-        <h2><i>1</i>Seus dados</h2>
-        <div class="q" data-k="nome">
-          <label for="nome">Nome completo <span class="req">*</span></label>
-          <input type="text" id="nome" autocomplete="name" maxlength="80" placeholder="Seu nome e sobrenome">
-          <p class="err">Escreva seu nome completo.</p>
-        </div>
-        <div class="q" data-k="fone">
-          <label for="fone">WhatsApp <span class="req">*</span></label>
-          <p class="hint">É por este número que vamos falar com você.</p>
-          <input type="tel" id="fone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(47) 99999-9999">
-          <p class="err">Informe um número com DDD.</p>
-        </div>
-        <div class="q" data-k="cidade">
-          <label for="cidade">Cidade e bairro onde mora <span class="req">*</span></label>
-          <input type="text" id="cidade" maxlength="80" placeholder="Ex.: Santa Terezinha, Centro">
-          <p class="err">Informe sua cidade e bairro.</p>
-        </div>
-      </section>
-
-      <section class="step">
-        <h2><i>2</i>A vaga</h2>
+        <h2><i>1</i>A vaga</h2>
         <div class="q" data-k="setor">
           <fieldset>
             <legend>Para qual setor você quer se candidatar? <span class="req">*</span></legend>
@@ -157,6 +137,31 @@ body.sent main{padding-bottom:32px}
             </div>
           </fieldset>
           <p class="err">Escolha uma opção.</p>
+        </div>
+      </section>
+
+      <section class="step">
+        <h2><i>2</i>Seus dados</h2>
+        <div class="q" data-k="nome">
+          <label for="nome">Nome completo <span class="req">*</span></label>
+          <input type="text" id="nome" autocomplete="name" maxlength="80" placeholder="Seu nome e sobrenome">
+          <p class="err">Escreva seu nome completo.</p>
+        </div>
+        <div class="q" data-k="idade">
+          <label for="idade">Idade <span class="req">*</span></label>
+          <input type="text" id="idade" inputmode="numeric" maxlength="2" placeholder="Ex.: 32" style="max-width:140px">
+          <p class="err">Informe sua idade.</p>
+        </div>
+        <div class="q" data-k="fone">
+          <label for="fone">WhatsApp <span class="req">*</span></label>
+          <p class="hint">É por este número que vamos falar com você.</p>
+          <input type="tel" id="fone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(47) 99999-9999">
+          <p class="err">Informe um número com DDD.</p>
+        </div>
+        <div class="q" data-k="cidade">
+          <label for="cidade">Cidade e bairro onde mora <span class="req">*</span></label>
+          <input type="text" id="cidade" maxlength="80" placeholder="Ex.: Santa Terezinha, Centro">
+          <p class="err">Informe sua cidade e bairro.</p>
         </div>
       </section>
 
@@ -301,18 +306,19 @@ body.sent main{padding-bottom:32px}
   const val = id => $(id).value.trim();
 
   const checks = {
+    setor: () => !!radio('setor'),
+    transp: () => !!radio('transp'),
+    inicio: () => !!radio('inicio'),
     nome: () => val('nome').split(/\s+/).length >= 2,
+    idade: () => { const n = parseInt(val('idade'), 10); return n >= 14 && n <= 80; },
     fone: () => val('fone').replace(/\D/g, '').length >= 10,
     cidade: () => val('cidade').length >= 3,
-    setor: () => !!radio('setor'),
     tempo: () => !!val('tempo'),
     maq: () => !showMaq() || maqs().length > 0,
     prod: () => !showProd() || prods().length > 0,
     tar: () => !showEst() || checked('tar').length > 0,
     sis: () => !showEst() || !!radio('sis'),
     onde: () => noExp() || val('onde').length >= 3,
-    transp: () => !!radio('transp'),
-    inicio: () => !!radio('inicio'),
     ok: () => $('ok').checked
   };
 
@@ -371,6 +377,7 @@ body.sent main{padding-bottom:32px}
       '',
       '*Setor:* ' + radio('setor'),
       '*Nome:* ' + val('nome'),
+      '*Idade:* ' + val('idade') + ' anos',
       '*WhatsApp:* ' + val('fone'),
       '*Mora em:* ' + val('cidade'),
       '*Experiência na função:* ' + val('tempo'),
