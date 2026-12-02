@@ -46,4 +46,365 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink);box
 .opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .opt{position:relative;display:flex;align-items:center;gap:10px;min-height:50px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--field);font-size:15px;line-height:1.25}
 .opt input{width:20px;height:20px;accent-color:#141414;flex:none;margin:0}
-.opt:has(input:checked){border-color:var(--ink
+.opt:has(input:checked){border-color:var(--ink);background:var(--soft);font-weight:700}
+.opt:has(input:focus-visible){box-shadow:0 0 0 3px light-dark(#FFE48A,#5A4A10)}
+:root[data-theme=dark] .opt input{accent-color:var(--y)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .opt input{accent-color:var(--y)}}
+.big .opt{min-height:56px;font-size:16px;font-weight:600}
+.sub{display:block;font-weight:600;font-size:15px;margin:14px 0 8px}
+.err{color:var(--err);font-size:14px;font-weight:600;margin:8px 0 0;display:none}
+.q.bad .err{display:block}
+.q.bad input[type=text],.q.bad input[type=tel],.q.bad select,.q.bad textarea,.q.bad .opt{border-color:var(--err)}
+.q[hidden],.aviso[hidden]{display:none}
+.aviso{margin:12px 0 0;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px;line-height:1.45}
+.consent{display:grid;grid-template-columns:24px 1fr;gap:10px;align-items:start;font-size:14px;color:var(--muted);cursor:pointer}
+.consent input{width:22px;height:22px;margin:1px 0 0;accent-color:#141414}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);z-index:5}
+.btn{display:block;max-width:640px;margin:0 auto;font:inherit;font-size:17px;font-weight:800;border:0;border-radius:999px;min-height:56px;padding:14px 24px;cursor:pointer;background:var(--dark);color:#fff;width:100%;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+:root[data-theme=dark] .btn{background:var(--y);color:#141414}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{background:var(--y);color:#141414}}
+.btn:focus-visible,.wa:focus-visible,.ghost:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+#done{display:none}
+#done.on{display:block}
+.done-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 18px}
+.done-card h2{font-size:26px;line-height:1.1;margin:0 0 8px}
+.wa{display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;background:#1F8F4E;color:#fff;font-weight:800;font-size:17px;border-radius:999px;min-height:56px;padding:14px 20px;margin:18px 0 10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ghost{font:inherit;font-size:15px;font-weight:700;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:999px;min-height:48px;padding:10px 14px;cursor:pointer}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font:14px/1.5 'Plus Jakarta Sans',sans-serif;margin:14px 0 0}
+.note{font-size:14px;color:var(--muted);margin:12px 0 0}
+footer{text-align:center;font-size:13px;color:var(--muted);padding:8px 16px 24px}
+body.sent .bar{display:none}
+body.sent main{padding-bottom:32px}
+@media(min-width:700px){.top{padding:40px 24px 44px}.logo{height:52px}main{padding:28px 24px 120px}.step{padding:24px 24px 8px}.facts{grid-template-columns:repeat(3,minmax(0,1fr))}.facts li{grid-template-columns:1fr}.facts svg{margin:0}}
+@media(max-width:340px){.opts.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){#done.on{animation:up .35s ease-out}@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img class="logo" src="logo.png" alt="Univest Confecções">
+    <h1>Ficha de inscrição<span>.</span></h1>
+    <p class="lead">Vagas para mulheres e homens, início em janeiro de 2027. Necessário ter experiência na função. Inscrições até 30/12.</p>
+    <ul class="chips"><li>Estoquista</li><li>Costura</li><li>Revisão de peças</li></ul>
+    <ul class="facts">
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>R. Brunislau Blonkoski, 620 – Centro, Santa Terezinha</span></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Seg a sex · 7h30–17h30</span></li>
+      <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 20l1-3M16 20l-1-3"/><circle cx="8" cy="14" r=".5"/><circle cx="16" cy="14" r=".5"/></svg><span>Transporte: Rio do Campo, Rio da Prata, Rio da Anta, Taiozinho e Santa Maria</span></li>
+    </ul>
+    <p class="contact"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg><span>Após a inscrição, entraremos em contato pelo WhatsApp.</span></p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <form id="f" novalidate>
+      <section class="step">
+        <h2><i>1</i>Seus dados</h2>
+        <div class="q" data-k="nome">
+          <label for="nome">Nome completo <span class="req">*</span></label>
+          <input type="text" id="nome" autocomplete="name" maxlength="80" placeholder="Seu nome e sobrenome">
+          <p class="err">Escreva seu nome completo.</p>
+        </div>
+        <div class="q" data-k="fone">
+          <label for="fone">WhatsApp <span class="req">*</span></label>
+          <p class="hint">É por este número que vamos falar com você.</p>
+          <input type="tel" id="fone" autocomplete="tel" inputmode="tel" maxlength="20" placeholder="(47) 99999-9999">
+          <p class="err">Informe um número com DDD.</p>
+        </div>
+        <div class="q" data-k="cidade">
+          <label for="cidade">Cidade e bairro onde mora <span class="req">*</span></label>
+          <input type="text" id="cidade" maxlength="80" placeholder="Ex.: Santa Terezinha, Centro">
+          <p class="err">Informe sua cidade e bairro.</p>
+        </div>
+      </section>
+
+      <section class="step">
+        <h2><i>2</i>A vaga</h2>
+        <div class="q" data-k="setor">
+          <fieldset>
+            <legend>Para qual setor você quer se candidatar? <span class="req">*</span></legend>
+            <div class="opts big">
+              <label class="opt"><input type="radio" name="setor" value="Estoquista"><span>Estoquista</span></label>
+              <label class="opt"><input type="radio" name="setor" value="Costura"><span>Costura</span></label>
+              <label class="opt"><input type="radio" name="setor" value="Revisão de peças"><span>Revisão de peças</span></label>
+            </div>
+          </fieldset>
+          <p class="err">Escolha um setor.</p>
+          <p id="aviso-est" class="aviso" hidden><b>Sobre a função:</b> o trabalho envolve erguer e movimentar caixas constantemente para abastecer as células de produção, com uso de paleteira manual, e ficar em pé boa parte do dia.</p>
+        </div>
+        <div class="q" data-k="transp">
+          <fieldset>
+            <legend>Vai precisar do transporte da empresa? <span class="req">*</span></legend>
+            <div class="opts two">
+              <label class="opt"><input type="radio" name="transp" value="Rio do Campo"><span>Rio do Campo</span></label>
+              <label class="opt"><input type="radio" name="transp" value="Rio da Prata"><span>Rio da Prata</span></label>
+              <label class="opt"><input type="radio" name="transp" value="Rio da Anta"><span>Rio da Anta</span></label>
+              <label class="opt"><input type="radio" name="transp" value="Taiozinho"><span>Taiozinho</span></label>
+              <label class="opt"><input type="radio" name="transp" value="Santa Maria"><span>Santa Maria</span></label>
+              <label class="opt"><input type="radio" name="transp" value="Não preciso"><span>Não preciso</span></label>
+            </div>
+          </fieldset>
+          <p class="err">Escolha uma opção.</p>
+        </div>
+        <div class="q" data-k="inicio">
+          <fieldset>
+            <legend>Pode começar em janeiro de 2027, de segunda a sexta, das 7h30 às 17h30? <span class="req">*</span></legend>
+            <div class="opts two">
+              <label class="opt"><input type="radio" name="inicio" value="Sim"><span>Sim</span></label>
+              <label class="opt"><input type="radio" name="inicio" value="Não"><span>Não</span></label>
+            </div>
+          </fieldset>
+          <p class="err">Escolha uma opção.</p>
+        </div>
+      </section>
+
+      <section class="step">
+        <h2><i>3</i>Sua experiência</h2>
+        <div class="q" data-k="tempo">
+          <label for="tempo">Quanto tempo de experiência você tem nessa função? <span class="req">*</span></label>
+          <select id="tempo">
+            <option value="">Selecione</option>
+            <option>Não tenho experiência</option>
+            <option>Menos de 6 meses</option>
+            <option>De 6 meses a 1 ano</option>
+            <option>De 1 a 3 anos</option>
+            <option>Mais de 3 anos</option>
+          </select>
+          <p class="err">Selecione o tempo de experiência.</p>
+        </div>
+
+        <div class="q" data-k="maq" id="q-maq" hidden>
+          <fieldset>
+            <legend>Em quais máquinas você já trabalhou? <span class="req">*</span></legend>
+            <p class="hint">Marque todas que você sabe operar.</p>
+            <div class="opts two">
+              <label class="opt"><input type="checkbox" name="maq" value="Reta"><span>Reta</span></label>
+              <label class="opt"><input type="checkbox" name="maq" value="Overloque"><span>Overloque</span></label>
+              <label class="opt"><input type="checkbox" name="maq" value="Cobertura (galoneira)"><span>Cobertura (galoneira)</span></label>
+              <label class="opt"><input type="checkbox" name="maq" value="Interlock"><span>Interlock</span></label>
+              <label class="opt"><input type="checkbox" name="maq" value="Elastiqueira"><span>Elastiqueira</span></label>
+              <label class="opt"><input type="checkbox" name="maq" value="Travete"><span>Travete</span></label>
+              <label class="opt"><input type="checkbox" name="maq" value="Caseadeira / botoneira"><span>Caseadeira / botoneira</span></label>
+            </div>
+            <label for="maqoutra" class="sub">Outra máquina? <span class="opc">(opcional)</span></label>
+            <input type="text" id="maqoutra" maxlength="80">
+          </fieldset>
+          <p class="err">Marque pelo menos uma máquina.</p>
+        </div>
+
+        <div class="q" data-k="prod" id="q-prod" hidden>
+          <fieldset>
+            <legend>Com quais tipos de peça você já trabalhou revisando? <span class="req">*</span></legend>
+            <p class="hint">Marque todas que você já revisou.</p>
+            <div class="opts two">
+              <label class="opt"><input type="checkbox" name="prod" value="Camiseta"><span>Camiseta</span></label>
+              <label class="opt"><input type="checkbox" name="prod" value="Calça"><span>Calça</span></label>
+              <label class="opt"><input type="checkbox" name="prod" value="Legging / moda fitness"><span>Legging / fitness</span></label>
+              <label class="opt"><input type="checkbox" name="prod" value="Moletom"><span>Moletom</span></label>
+              <label class="opt"><input type="checkbox" name="prod" value="Jaqueta"><span>Jaqueta</span></label>
+              <label class="opt"><input type="checkbox" name="prod" value="Bermuda / short"><span>Bermuda / short</span></label>
+              <label class="opt"><input type="checkbox" name="prod" value="Vestido / saia"><span>Vestido / saia</span></label>
+              <label class="opt"><input type="checkbox" name="prod" value="Jeans"><span>Jeans</span></label>
+              <label class="opt"><input type="checkbox" name="prod" value="Moda íntima"><span>Moda íntima</span></label>
+            </div>
+            <label for="prodoutro" class="sub">Outro tipo de peça? <span class="opc">(opcional)</span></label>
+            <input type="text" id="prodoutro" maxlength="80">
+          </fieldset>
+          <p class="err">Marque pelo menos um tipo de peça.</p>
+        </div>
+
+        <div class="q" data-k="tar" id="q-tar" hidden>
+          <fieldset>
+            <legend>Quais dessas tarefas você já fez? <span class="req">*</span></legend>
+            <p class="hint">Marque todas que fizeram parte do seu trabalho.</p>
+            <div class="opts">
+              <label class="opt"><input type="checkbox" name="tar" value="Abastecimento das células / linha de produção"><span>Abastecimento das células / linha de produção</span></label>
+              <label class="opt"><input type="checkbox" name="tar" value="Recebimento e conferência de mercadoria (tecidos, aviamentos)"><span>Recebimento e conferência de mercadoria</span></label>
+              <label class="opt"><input type="checkbox" name="tar" value="Separação de pedidos"><span>Separação de pedidos</span></label>
+              <label class="opt"><input type="checkbox" name="tar" value="Embalagem e expedição"><span>Embalagem e expedição</span></label>
+              <label class="opt"><input type="checkbox" name="tar" value="Contagem de estoque / inventário"><span>Contagem de estoque / inventário</span></label>
+              <label class="opt"><input type="checkbox" name="tar" value="Etiquetagem e organização de prateleiras"><span>Etiquetagem e organização</span></label>
+              <label class="opt"><input type="checkbox" name="tar" value="Uso de paleteira manual"><span>Uso de paleteira manual</span></label>
+              <label class="opt"><input type="checkbox" name="tar" value="Lançamento de entradas e saídas em sistema"><span>Lançamento de entradas e saídas em sistema</span></label>
+            </div>
+          </fieldset>
+          <p class="err">Marque pelo menos uma tarefa.</p>
+        </div>
+
+        <div class="q" data-k="sis" id="q-sis" hidden>
+          <fieldset>
+            <legend>Já usou sistema ou planilha para controlar estoque? <span class="req">*</span></legend>
+            <div class="opts">
+              <label class="opt"><input type="radio" name="sis" value="Sistema da empresa"><span>Sim, sistema da empresa</span></label>
+              <label class="opt"><input type="radio" name="sis" value="Planilha (Excel / Google Planilhas)"><span>Sim, planilha (Excel / Google)</span></label>
+              <label class="opt"><input type="radio" name="sis" value="Não, só controle no papel"><span>Não, só controle no papel</span></label>
+            </div>
+            <label for="sisqual" class="sub">Qual sistema? <span class="opc">(opcional)</span></label>
+            <input type="text" id="sisqual" maxlength="80">
+          </fieldset>
+          <p class="err">Escolha uma opção.</p>
+        </div>
+
+        <div class="q" data-k="onde" id="q-onde">
+          <label for="onde">Onde você trabalhou nessa função? <span class="req">*</span></label>
+          <p class="hint">Nome das empresas e, se lembrar, quanto tempo em cada uma.</p>
+          <textarea id="onde" maxlength="400" placeholder="Ex.: Malharia X – 2 anos"></textarea>
+          <p class="err">Conte onde você trabalhou.</p>
+        </div>
+      </section>
+
+      <section class="step">
+        <h2><i>4</i>Finalizar</h2>
+        <div class="q">
+          <label for="obs">Quer contar mais alguma coisa? <span class="opc">(opcional)</span></label>
+          <textarea id="obs" maxlength="400"></textarea>
+        </div>
+        <div class="q" data-k="ok">
+          <label class="consent"><input type="checkbox" id="ok"><span>Autorizo a Univest Confecções a usar meus dados apenas para este processo seletivo e a entrar em contato comigo.</span></label>
+          <p class="err">É preciso autorizar para continuar.</p>
+        </div>
+      </section>
+
+      <div class="bar"><button class="btn" type="submit">Revisar e enviar</button></div>
+    </form>
+
+    <section id="done" aria-live="polite">
+      <div class="done-card">
+        <h2>Falta só um passo</h2>
+        <p style="margin:0;color:var(--muted)">Toque no botão abaixo. O WhatsApp vai abrir com sua ficha pronta: é só apertar <b>enviar</b> lá.</p>
+        <a class="wa" id="wa" href="#" rel="noopener">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg>
+          Enviar pelo WhatsApp
+        </a>
+        <div class="row">
+          <button class="ghost" type="button" id="copy">Copiar ficha</button>
+          <button class="ghost" type="button" id="back">Corrigir</button>
+        </div>
+        <pre id="resumo"></pre>
+        <p class="note">Depois de enviar, aguarde: nossa equipe vai entrar em contato pelo WhatsApp que você informou.</p>
+        <p class="note">Se o WhatsApp não abrir, copie a ficha e mande para <b>(47) 98445-3126</b>.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>Univest Confecções · Tradição, respeito e compromisso</footer>
+
+<script>
+{
+  const NUM = '5547984453126';
+  const f = document.getElementById('f');
+  const done = document.getElementById('done');
+  const $ = id => document.getElementById(id);
+  const radio = n => (f.querySelector('input[name="' + n + '"]:checked') || {}).value || '';
+  const val = id => $(id).value.trim();
+
+  const checks = {
+    nome: () => val('nome').split(/\s+/).length >= 2,
+    fone: () => val('fone').replace(/\D/g, '').length >= 10,
+    cidade: () => val('cidade').length >= 3,
+    setor: () => !!radio('setor'),
+    tempo: () => !!val('tempo'),
+    maq: () => !showMaq() || maqs().length > 0,
+    prod: () => !showProd() || prods().length > 0,
+    tar: () => !showEst() || checked('tar').length > 0,
+    sis: () => !showEst() || !!radio('sis'),
+    onde: () => noExp() || val('onde').length >= 3,
+    transp: () => !!radio('transp'),
+    inicio: () => !!radio('inicio'),
+    ok: () => $('ok').checked
+  };
+
+  const noExp = () => val('tempo') === 'Não tenho experiência';
+  const showMaq = () => radio('setor') === 'Costura' && !!val('tempo') && !noExp();
+  const maqs = () => {
+    const l = [...f.querySelectorAll('input[name="maq"]:checked')].map(i => i.value);
+    if (val('maqoutra')) l.push(val('maqoutra'));
+    return l;
+  };
+  const showProd = () => radio('setor') === 'Revisão de peças' && !!val('tempo') && !noExp();
+  const prods = () => {
+    const l = [...f.querySelectorAll('input[name="prod"]:checked')].map(i => i.value);
+    if (val('prodoutro')) l.push(val('prodoutro'));
+    return l;
+  };
+  const checked = n => [...f.querySelectorAll('input[name="' + n + '"]:checked')].map(i => i.value);
+  const isEst = () => radio('setor') === 'Estoquista';
+  const showEst = () => isEst() && !!val('tempo') && !noExp();
+  function sync() {
+    $('aviso-est').hidden = !isEst();
+    for (const id of ['q-tar', 'q-sis']) { $(id).hidden = !showEst(); if ($(id).hidden) $(id).classList.remove('bad'); }
+    $('q-prod').hidden = !showProd();
+    if ($('q-prod').hidden) $('q-prod').classList.remove('bad');
+    $('q-maq').hidden = !showMaq();
+    $('q-onde').hidden = noExp();
+    if ($('q-maq').hidden) $('q-maq').classList.remove('bad');
+    if ($('q-onde').hidden) $('q-onde').classList.remove('bad');
+  }
+  f.addEventListener('change', sync);
+
+  function validate() {
+    let first = null;
+    for (const [k, fn] of Object.entries(checks)) {
+      const box = f.querySelector('[data-k="' + k + '"]');
+      const good = fn();
+      box.classList.toggle('bad', !good);
+      if (!good && !first) first = box;
+    }
+    return first;
+  }
+
+  f.addEventListener('input', e => {
+    const box = e.target.closest('.q.bad');
+    if (box && checks[box.dataset.k] && checks[box.dataset.k]()) box.classList.remove('bad');
+  });
+
+  let texto = '';
+  f.addEventListener('submit', e => {
+    e.preventDefault();
+    const bad = validate();
+    if (bad) { bad.scrollIntoView({ behavior: 'smooth', block: 'center' }); const i = bad.querySelector('input,select,textarea'); if (i) i.focus({ preventScroll: true }); return; }
+    const t = radio('transp');
+    const linhas = [
+      '*Inscrição – Vagas Univest 2027*',
+      '',
+      '*Setor:* ' + radio('setor'),
+      '*Nome:* ' + val('nome'),
+      '*WhatsApp:* ' + val('fone'),
+      '*Mora em:* ' + val('cidade'),
+      '*Experiência na função:* ' + val('tempo'),
+      ...(showMaq() ? ['*Máquinas:* ' + maqs().join(', ')] : []),
+      ...(showProd() ? ['*Peças que já revisou:* ' + prods().join(', ')] : []),
+      ...(showEst() ? ['*Tarefas que já fez:* ' + checked('tar').join(', '), '*Sistema de estoque:* ' + radio('sis') + (val('sisqual') ? ' (' + val('sisqual') + ')' : '')] : []),
+      ...(noExp() ? [] : ['*Onde trabalhou:* ' + val('onde')]),
+      '*Transporte:* ' + (t === 'Não preciso' ? 'Não precisa' : 'Sim, de ' + t),
+      '*Pode começar em jan/2027:* ' + radio('inicio')
+    ];
+    if (val('obs')) linhas.push('*Observações:* ' + val('obs'));
+    texto = linhas.join('\n');
+    $('resumo').textContent = texto.replace(/\*/g, '');
+    $('wa').href = 'https://wa.me/' + NUM + '?text=' + encodeURIComponent(texto);
+    f.style.display = 'none';
+    document.body.classList.add('sent');
+    done.classList.add('on');
+    done.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('back').addEventListener('click', () => {
+    done.classList.remove('on');
+    document.body.classList.remove('sent');
+    f.style.display = '';
+    f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('copy').addEventListener('click', async () => {
+    const b = $('copy');
+    try { await navigator.clipboard.writeText(texto.replace(/\*/g, '')); b.textContent = 'Copiado!'; }
+    catch (err) { b.textContent = 'Não deu para copiar, selecione o texto abaixo'; }
+    setTimeout(() => { b.textContent = 'Copiar ficha'; }, 2500);
+  });
+}
+</script>
+</body>
+</html>
